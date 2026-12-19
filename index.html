@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earthworks: more customers through your door</title>
+<meta name="description" content="Earthworks is a done-for-you AI and web agency for local businesses. We get you found on Google, answer the calls and messages you miss, and run it all for you every month.">
+<meta name="theme-color" content="#03050b">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Earthworks">
+<meta property="og:title" content="Earthworks: more customers through your door">
+<meta property="og:description" content="A done-for-you AI and web agency for local businesses. Get a free check of your business.">
+<meta property="og:image" content="https://earthworks.toonprint.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth at night seen from orbit, with the Earthworks logo and the line: more customers through your door">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-d.webp" as="image" type="image/webp" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" href="assets/img/hero-m.webp" as="image" type="image/webp" media="(max-aspect-ratio: 9/10)">
+<link rel="stylesheet" href="assets/glass/glass.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script>
+/* Decide before first paint: the live 3D world, or the still version (reduced motion, or no WebGL). */
+(function () {
+  var d = document.documentElement, live = false;
+  try {
+    var still = /[?&]still\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    live = !still && !!document.createElement('canvas').getContext('webgl2');
+  } catch (e) {}
+  d.className = 'js ' + (live ? 'live' : 'still');
+  /* The opening (assets/js/brand.js). It can never get stuck: this timer takes it away whatever happens. */
+  if (live && !location.hash && !/[?&]nointro\b/.test(location.search)) {
+    d.className += ' intro-on intro-hold intro-played';
+    setTimeout(function () { d.classList.remove('intro-on', 'intro-hold'); }, 5000);
+  }
+})();
+</script>
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three/three.module.js" } }
+</script>
+<script type="module" src="assets/js/main.js"></script>
+</head>
+
+<!--
+  The site's settings live on this tag and nowhere else. Every link and label reads them from here.
+    data-email  the contact address
+    data-phone  a phone number, shown as "or call ..." once it is filled in. Empty for now, so it is hidden.
+    data-owner  the owner's first name, for the "I'm ..." line under Why us. Empty for now, so it is hidden.
+-->
+<body data-email="shokisagod@gmail.com" data-subject="Free check of my business" data-phone="" data-owner="Nick">
+
+<a class="skip" href="#services">Skip to what we do</a>
+
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div class="edge" aria-hidden="true"></div>
+
+<!-- The opening: the mark is cut from its sphere, then travels into the nav (assets/js/brand.js). -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__bg"></div>
+  <div class="intro__lock"><canvas class="intro__mark"></canvas></div>
+</div>
+
+<header class="nav">
+  <a class="brand" data-glass="button" href="#top" aria-label="Earthworks, back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1027 256" aria-hidden="true" focusable="false" class="ew-mark ew-logo ew-mark--calm">
+  <style>
+    .ew-mark .ew-word { fill: var(--ew-ink, #edf1f8); }
+    .ew-mark .ew-ring { fill: none; stroke: var(--ew-ink, #edf1f8); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ew-mark .ew-dot { fill: var(--ew-signal, #7df0b0); transform-box: fill-box; transform-origin: center; }
+    .ew-mark .ew-sat { display: none; fill: var(--ew-signal, #7df0b0); opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ew-mark .ew-ring { animation: ew-ring 1.25s .1s cubic-bezier(.65, 0, .35, 1) both; }
+      .ew-mark .ew-dot { animation: ew-dot .7s .95s cubic-bezier(.34, 1.56, .64, 1) both; }
+      .ew-mark .ew-letter { animation: ew-letter .8s calc(.95s + var(--i) * 45ms) cubic-bezier(.22, 1, .36, 1) both; }
+      @supports (offset-path: path("M0 0")) {
+        .ew-mark:not(.ew-mark--calm) .ew-sat {
+          display: inline;
+          offset-path: path("M179.44 66.53L215.86 70.02A112 46 -24 1 1 130.97 77.42Z");
+          offset-rotate: 0deg;
+          animation: ew-sat 9s 2.6s cubic-bezier(.45, .05, .55, .95) infinite;
+        }
+        .ew-mark:not(.ew-mark--calm) .ew-dot { animation: ew-dot .7s .95s cubic-bezier(.34, 1.56, .64, 1) both, ew-away 9s 2.6s infinite; }
+      }
+    }
+    @keyframes ew-ring { from { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes ew-dot { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes ew-sat { 0% { offset-distance: 0%; opacity: 1; } 44% { offset-distance: 100%; opacity: 1; } 44.1%, 100% { offset-distance: 100%; opacity: 0; } }
+    @keyframes ew-away { 0% { opacity: 1; } .1%, 44% { opacity: 0; } 44.1%, 100% { opacity: 1; } }
+    @keyframes ew-letter { from { opacity: 0; transform: translateY(150px); } to { opacity: 1; transform: none; } }
+  </style>
+  <path class="ew-ring" pathLength="1" d="M215.86 70.02A112 46 -24 1 1 130.97 77.42"/>
+  <circle class="ew-dot" cx="179.44" cy="66.53" r="19"/>
+  <circle class="ew-sat" cx="0" cy="0" r="19"/>
+  <g class="ew-word" transform="translate(312 176) scale(0.13521)">
+    <path class="ew-letter" style="--i:0" d="M86 0V-710H548V-611.4H194V-404.4H536V-307.6H194V-98.6H556V0Z"/>
+    <path class="ew-letter" style="--i:1" d="M808.8 12Q726.2 12 676.4 -26.2Q626.6 -64.4 626.6 -132.8Q626.6 -201.6 668.1 -240.5Q709.6 -279.4 796.8 -296L979.6 -330.8Q979.6 -392.8 950.8 -423.6Q922 -454.4 865.2 -454.4Q814.4 -454.4 785.1 -431.5Q755.8 -408.6 745.2 -365.4L635.6 -372.2Q650.8 -451.8 710.6 -497.9Q770.4 -544 865.2 -544Q973.2 -544 1029.4 -486.6Q1085.6 -429.2 1085.6 -325.2V-118.4Q1085.6 -98.8 1092.5 -91.2Q1099.4 -83.6 1114.4 -83.6H1133.4V0Q1128.4 1.4 1117.2 2.3Q1106 3.2 1094.2 3.2Q1059.6 3.2 1035.4 -8Q1011.2 -19.2 999 -44.5Q986.8 -69.8 986.8 -112.8L997.6 -108Q989.8 -73.4 963.2 -46Q936.6 -18.6 896.5 -3.3Q856.4 12 808.8 12ZM826 -71.6Q873.8 -71.6 908.1 -90.2Q942.4 -108.8 961 -141.7Q979.6 -174.6 979.6 -216.8V-250.8L824.4 -220.8Q776.2 -211.6 756.5 -192.5Q736.8 -173.4 736.8 -142.8Q736.8 -109 760.4 -90.3Q784 -71.6 826 -71.6Z"/>
+    <path class="ew-letter" style="--i:2" d="M1208.2 0V-532H1305L1309.4 -390.8L1300.2 -393.6Q1311.2 -466 1344.6 -499Q1378 -532 1434.8 -532H1485.6V-437.2H1435.2Q1394.6 -437.2 1367.9 -423.9Q1341.2 -410.6 1327.7 -383.6Q1314.2 -356.6 1314.2 -313.8V0Z"/>
+    <path class="ew-letter" style="--i:3" d="M1747.8 0Q1672 0 1636 -34.9Q1600 -69.8 1600 -144.4V-656.6H1706V-151.6Q1706 -114.8 1722.1 -100.7Q1738.2 -86.6 1771.4 -86.6H1847V0ZM1519.2 -445.4V-532H1847V-445.4Z"/>
+    <path class="ew-letter" style="--i:4" d="M1926.2 0V-710H2032.2V-412.4L2019 -413.6Q2028.2 -458.6 2052.1 -487.3Q2076 -516 2111.1 -530Q2146.2 -544 2188.2 -544Q2246.2 -544 2286 -518.4Q2325.8 -492.8 2346.3 -447.1Q2366.8 -401.4 2366.8 -342.2V0H2260.8V-314.4Q2260.8 -385.6 2236.2 -420.3Q2211.6 -455 2159.8 -455Q2101.8 -455 2067 -418.6Q2032.2 -382.2 2032.2 -312.4V0Z"/>
+    <path class="ew-letter" style="--i:5" d="M2579 0 2416.6 -532H2528.2L2641.8 -116.4L2758.6 -532H2859.4L2976.4 -116.4L3090.8 -532H3202.4L3040 0H2920.8L2809 -380.4L2697.4 0Z"/>
+    <path class="ew-letter" style="--i:6" d="M3477.4 12Q3401.4 12 3344.3 -22.2Q3287.2 -56.4 3255.9 -119.1Q3224.6 -181.8 3224.6 -266Q3224.6 -351 3255.9 -413.2Q3287.2 -475.4 3344.3 -509.7Q3401.4 -544 3477.4 -544Q3553.4 -544 3610.1 -509.7Q3666.8 -475.4 3698.1 -413.2Q3729.4 -351 3729.4 -266Q3729.4 -181.8 3698.1 -119.1Q3666.8 -56.4 3610.1 -22.2Q3553.4 12 3477.4 12ZM3477.4 -79.8Q3544.8 -79.8 3582 -129.2Q3619.2 -178.6 3619.2 -266Q3619.2 -353.2 3582 -402.7Q3544.8 -452.2 3477.4 -452.2Q3410 -452.2 3372.4 -402.7Q3334.8 -353.2 3334.8 -266Q3334.8 -178.6 3372.4 -129.2Q3410 -79.8 3477.4 -79.8Z"/>
+    <path class="ew-letter" style="--i:7" d="M3822.2 0V-532H3919L3923.4 -390.8L3914.2 -393.6Q3925.2 -466 3958.6 -499Q3992 -532 4048.8 -532H4099.6V-437.2H4049.2Q4008.6 -437.2 3981.9 -423.9Q3955.2 -410.6 3941.7 -383.6Q3928.2 -356.6 3928.2 -313.8V0Z"/>
+    <path class="ew-letter" style="--i:8" d="M4174.2 0V-710H4280.2V-268.8L4518.6 -532H4653.4L4444.6 -308.4L4661.4 0H4538.6L4374.2 -242L4280.2 -142.4V0Z"/>
+    <path class="ew-letter" style="--i:9" d="M4917.2 12Q4839.8 12 4788.3 -11.1Q4736.8 -34.2 4709.7 -74.8Q4682.6 -115.4 4678.6 -167.6L4788 -173.4Q4795.6 -128.6 4824.7 -102.7Q4853.8 -76.8 4917.4 -76.8Q4966.8 -76.8 4993.5 -92.9Q5020.2 -109 5020.2 -144Q5020.2 -163.6 5011.2 -176.6Q5002.2 -189.6 4975.9 -199.4Q4949.6 -209.2 4898.8 -218.4Q4821.4 -232.6 4777.5 -253.4Q4733.6 -274.2 4715.8 -304.7Q4698 -335.2 4698 -378.8Q4698 -451.8 4753 -497.9Q4808 -544 4911.6 -544Q4985.2 -544 5032.1 -519.6Q5079 -495.2 5103.2 -455.3Q5127.4 -415.4 5132 -369.2L5023.2 -363.2Q5021.6 -388.2 5009.5 -409.2Q4997.4 -430.2 4973.4 -442.7Q4949.4 -455.2 4909.6 -455.2Q4858.4 -455.2 4833.3 -435.1Q4808.2 -415 4808.2 -383.2Q4808.2 -359.4 4818.1 -344.2Q4828 -329 4852.8 -319.4Q4877.6 -309.8 4920.4 -302.6Q5000.6 -290 5046.6 -269.6Q5092.6 -249.2 5111.5 -218.7Q5130.4 -188.2 5130.4 -144.8Q5130.4 -70 5071.5 -29Q5012.6 12 4917.2 12Z"/>
+  </g>
+</svg>
+  </a>
+  <nav class="nav__links" data-glass="dock" aria-label="Sections" data-idle>
+    <a href="#services">What we do</a>
+    <a href="#how">How it works</a>
+    <a href="#why">Why us</a>
+  </nav>
+  <a class="btn btn--nav" data-glass="button" data-mail href="#contact"><span>Free check</span></a>
+</header>
+
+<main>
+
+<!-- 1 and 2. Orbit, then the descent to a city at night. One pinned stage; main.js drives the beats. -->
+<section class="stage" id="top">
+  <div class="stage__pin">
+
+    <picture class="still still--hero">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/img/hero-m.webp" width="900" height="1800">
+      <img src="assets/img/hero-d.webp" width="1920" height="1200" alt="" decoding="async" fetchpriority="high">
+    </picture>
+
+    <div class="beat hero" data-beat="hero">
+      <div class="hero__copy">
+        <h1 data-split>More customers<br>through your door</h1>
+        <p class="hero__sub">We get your business found on Google, answer the calls and messages you miss, and look after it all for you every month.</p>
+        <div class="actions">
+          <a class="btn" data-glass="button" data-glass-style="primary" data-glass-size="lg" data-magnet data-mail href="#contact"><span>Get a free check of your business</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" data-glass="button" data-glass-size="lg" data-magnet href="#services"><span>See what we do</span></a>
+        </div>
+      </div>
+      <p class="hint" aria-hidden="true"><span class="hint__track"><span class="hint__line"></span></span>Scroll to come down<svg class="hint__chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <p class="spinhint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 10a6.5 6.5 0 0 1 11.6-4M16.5 10a6.5 6.5 0 0 1-11.6 4M15.5 2.8v3.4h-3.4M4.5 17.2v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the planet to turn it</p>
+    </div>
+
+    <div class="beat cap" data-beat="search">
+      <h2>Tonight, people near you are looking for what you do</h2>
+      <p>They search on their phone. They call. They send a message and wait.</p>
+    </div>
+
+    <div class="beat cap" data-beat="down">
+      <h2>Somewhere down there is your business</h2>
+      <p>Let's see what happens when they try to reach it.</p>
+    </div>
+
+    <div class="city">
+      <picture class="still still--city">
+        <source media="(max-aspect-ratio: 9/10)" srcset="assets/img/city-m.webp" width="900" height="1800">
+        <img src="assets/img/city-d.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async">
+      </picture>
+
+      <div class="beat cap cap--miss" data-beat="miss">
+        <h2>Too many small businesses miss them</h2>
+        <ol class="misses">
+          <li><span class="misses__dot" aria-hidden="true"></span><div><strong>A missed call</strong><div class="misses__d"><p>You're with a customer. The phone rings out, and they dial the next place.</p></div></div></li>
+          <li><span class="misses__dot" aria-hidden="true"></span><div><strong>No reviews</strong><div class="misses__d"><p>Two shops look the same. The one with recent reviews gets the visit.</p></div></div></li>
+          <li><span class="misses__dot" aria-hidden="true"></span><div><strong>A slow site</strong><div class="misses__d"><p>The page takes too long on a phone, so they go back to the results.</p></div></div></li>
+          <li><span class="misses__dot" aria-hidden="true"></span><div><strong>No answer at night</strong><div class="misses__d"><p>A question comes in at 11 pm. By morning they've booked somewhere else.</p></div></div></li>
+        </ol>
+        <p class="note">Four common examples. Yours may be different, which is why we look first.</p>
+      </div>
+
+      <div class="beat cap cap--fix" data-beat="fix">
+        <h2>We make sure they reach you</h2>
+        <p>Found when they search. Answered when they call. Looked after every month, by us.</p>
+      </div>
+    </div>
+
+    <div class="pins" id="pins" aria-hidden="true"></div>
+
+    <a class="skipdown" data-glass="button" data-glass-size="sm" data-glass-variant="clear" href="#services"><span>Skip to what we do</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9.5M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="hud" data-glass="panel" data-glass-variant="clear" data-glass-bezel="13" data-glass-depth="13" aria-hidden="true">
+      <span class="hud__label">Altitude</span>
+      <span class="hud__value" id="alt">17,520 km</span>
+    </div>
+  </div>
+</section>
+
+<div class="ground">
+<div class="ground__sky" aria-hidden="true"><div></div></div>
+
+<!-- 3. Services: nine, in four groups. Each group is one scene: the job, the services, and an example on a phone. -->
+<section class="section services" id="services">
+  <header class="section__head">
+    <div>
+      <p class="kicker" data-reveal>What we do</p>
+      <h2 data-split>Everything between a search and a customer at your door</h2>
+      <p class="lede" data-reveal>Nine services, four jobs. Start with the one you need most. Add the next when it makes sense.</p>
+    </div>
+    <nav class="index" data-glass="panel" data-glass-variant="frost" aria-label="The four jobs" data-reveal>
+      <a href="#found">Get found</a>
+      <a href="#look">Look great</a>
+      <a href="#answer">Never miss a customer</a>
+      <a href="#grow">Grow</a>
+    </nav>
+  </header>
+
+  <article id="found" class="group">
+    <div class="group__head" data-reveal>
+      <span class="group__n">01</span>
+      <h3>Get found</h3>
+      <p>When someone nearby searches for what you do, you should be there, with the right hours and a reason to pick you.</p>
+      <div class="prop" data-prop="found" aria-hidden="true"><img src="assets/img/prop-found.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <ul class="svc" data-reveal>
+      <li><h4>Google Business Profile</h4><p>Your listing set up and kept right: hours, photos, services and posts.</p></li>
+      <li><h4>Reviews</h4><p>More reviews from happy customers, and a reply to every one.</p></li>
+      <li><h4>Local SEO</h4><p>Your business showing up for searches in your town, not three towns over.</p></li>
+    </ul>
+    <figure class="demo demo--found" aria-label="Example of a search on the map, and what a complete listing does">
+      <figcaption class="tag" data-reveal>Example: a search on the map</figcaption>
+      <div class="tilt"><div class="phone" data-glass="panel" data-reveal data-found data-state="after">
+        <div class="phone__top"><span class="phone__title">Map search</span><span class="phone__sub">Near you, open now</span></div>
+        <div class="found" aria-hidden="true">
+          <div class="found__map">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><path d="M-10 84 80 60l70 22 90-44 90 18M60-10l36 140M196-10l-22 140M262-10l30 140M-10 30l340 34" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+            <span class="found__pin" style="left:24%;top:34%"></span>
+            <span class="found__pin" style="left:76%;top:66%"></span>
+            <span class="found__pin found__pin--you" style="left:52%;top:46%"></span>
+          </div>
+          <ol class="found__list">
+            <li class="found__row" data-row="a"><span class="found__rank">1</span><div><p class="found__name">Another business</p><p class="found__meta">Open · Closes 5 pm</p></div></li>
+            <li class="found__row" data-row="b"><span class="found__rank">3</span><div><p class="found__name">Another business</p><p class="found__meta">Closed · Opens 8 am</p></div></li>
+            <li class="found__row found__row--you" data-row="you"><span class="found__rank">2</span><div><p class="found__name">Your business</p><p class="found__meta"><span class="stars"><i></i><i></i><i></i><i></i><i></i></span><span class="open">Open</span> till 6 pm</p></div><span class="found__act">Call</span></li>
+          </ol>
+          <ul class="checks">
+            <li>Hours are right</li>
+            <li>Photos of real work</li>
+            <li>Every review answered</li>
+          </ul>
+        </div>
+        <p class="phone__note">A complete, up-to-date listing is easier to find and easier to choose. Where you show up depends on your town and your trade.</p>
+      </div></div>
+    </figure>
+  </article>
+
+  <article id="look" class="group">
+    <div class="group__head" data-reveal>
+      <span class="group__n">02</span>
+      <h3>Look great</h3>
+      <p>Many people check you out on their phone before they call. Your site has a few seconds to earn that call.</p>
+      <div class="prop" data-prop="site" aria-hidden="true"><img src="assets/img/prop-site.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <ul class="svc" data-reveal>
+      <li><h4>New website</h4><p>Built by hand for your business. Fast, clear, with your number one tap away.</p></li>
+      <li><h4>Website tune-up</h4><p>Keep the site you have. We fix what's slow, broken or hard to use on a phone.</p></li>
+    </ul>
+    <figure class="demo demo--site" aria-label="Example of a website on a phone, before and after a tune-up">
+      <figcaption class="tag" data-reveal>Example: a website tune-up</figcaption>
+      <div class="tilt"><div class="phone" data-glass="panel" data-reveal>
+        <div class="phone__top"><span class="phone__title">Your website</span><span class="phone__sub">On a phone</span></div>
+        <div class="site">
+          <div class="site__page site__page--before" aria-hidden="true">
+            <div class="site__load"></div>
+            <p class="old__nav">Home | About us | Services | Gallery | Testimonials | Contact</p>
+            <div class="old__img">Loading image</div>
+            <p class="old__h">Welcome to our website</p>
+            <p>We have been proudly serving the local community for many years and offer a wide range of quality services to meet all of your needs. Please browse our site to learn more about what we do, or see the contact page to get in touch.</p>
+            <p>Click here for our services page. Click here for the gallery. Our telephone number can be found on the contact page.</p>
+            <p class="old__foot">Best viewed on a desktop computer</p>
+          </div>
+          <div class="site__page site__page--after" aria-hidden="true">
+            <div class="new__bar"><b>Your business</b><span>Open now</span></div>
+            <div class="new__hero"><p class="new__h">Fixed right, the first time</p><p class="new__s">Local plumber. Same-day visits.</p></div>
+            <div class="new__cta"><span class="site__call">Call now</span><span class="new__ghost">Get a quote</span></div>
+            <div class="site__row"><span>Repairs</span><span>Installs</span><span>Emergency</span></div>
+            <p class="new__foot">Monday to Saturday, 8 am to 6 pm</p>
+          </div>
+          <span class="site__k site__k--b" aria-hidden="true">Before</span><span class="site__k site__k--a" aria-hidden="true">After</span>
+          <div class="site__grip"><span><button type="button" data-glass="icon" data-glass-size="sm" role="slider" aria-label="Compare the site before and after" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2.5 8 6 12M10 4l3.5 4-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+        </div>
+        <p class="phone__note">Drag the handle. Left: slow, hard to read, no way to call. Right: fast, clear, one tap to call.</p>
+      </div></div>
+    </figure>
+  </article>
+
+  <article id="answer" class="group group--wide">
+    <div class="group__head" data-reveal>
+      <span class="group__n">03</span>
+      <h3>Never miss a customer</h3>
+      <p>You can't answer everything while you work. These answer for you, then hand you the lead.</p>
+      <div class="prop" data-prop="answer" aria-hidden="true"><img src="assets/img/prop-answer.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <ul class="svc svc--pick" role="tablist" aria-label="Pick an example to play" data-reveal>
+      <li role="presentation"><button type="button" role="tab" aria-selected="true" data-demo="chat"><h4>AI website chatbot</h4><p>Answers questions on your site, day or night, using only facts you approve.</p></button></li>
+      <li role="presentation"><button type="button" role="tab" aria-selected="false" data-demo="call"><h4>AI phone receptionist</h4><p>Picks up when you can't. Books appointments and takes messages.</p></button></li>
+      <li role="presentation"><button type="button" role="tab" aria-selected="false" data-demo="text"><h4>Missed-call text-back</h4><p>Miss a call and the caller gets a text in seconds, so they don't dial the next place.</p></button></li>
+    </ul>
+    <figure class="demo demo--answer" aria-label="Example of each service at work">
+      <figcaption class="tag" data-demo-tag data-reveal>Example: a chat on a dental office website</figcaption>
+      <div class="tilt"><div class="scenes" data-reveal data-scenes>
+
+        <!-- 1. A chat widget on a small business website. The business is made up. -->
+        <div class="scene scene--chat" data-scene="chat" aria-label="Sample website with a chat window">
+          <div class="win">
+            <div class="win__bar"><i></i><i></i><i></i><span class="win__url"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>brightsmile-dental.example</span><b class="win__sample">Sample site</b></div>
+            <div class="web" aria-hidden="true">
+              <div class="web__nav"><span class="web__logo"><svg viewBox="0 0 24 24"><path d="M7 3c-2.8 0-4.5 2.3-4 5.3.4 2.4 1.6 3.7 2.1 6 .5 2.4.7 6.7 2.5 6.7 1.6 0 1.5-4.2 2.6-5.8.4-.6 1.2-.6 1.6 0 1.1 1.6 1 5.8 2.6 5.8 1.8 0 2-4.3 2.5-6.7.5-2.3 1.7-3.6 2.1-6 .5-3-1.2-5.3-4-5.3-1.9 0-2.9 1-4.5 1S8.9 3 7 3z"/></svg>Bright Smile Dental</span><span class="web__links"><span>Services</span><span>Our team</span><span>Visit</span></span><span class="web__book">Book a visit</span></div>
+              <div class="web__hero">
+                <div class="web__copy">
+                  <p class="web__kicker">Family dentistry</p>
+                  <p class="web__h">Gentle care for the whole family</p>
+                  <p class="web__p">Checkups, cleanings and fillings. New patients welcome.</p>
+                  <span class="web__cta">Book a visit</span>
+                  <p class="web__hours">Mon to Fri, 8 am to 5 pm</p>
+                </div>
+                <div class="web__pic"><span></span></div>
+              </div>
+              <div class="web__cards"><span><i></i>Cleanings</span><span><i></i>Whitening</span><span><i></i>Kids</span></div>
+            </div>
+            <div class="wid" data-wid>
+              <p class="wid__hello">Hi! Questions? I can help.</p>
+              <div class="wid__panel">
+                <div class="wid__head"><span class="wid__av">BS</span><span><b>Bright Smile</b><small><i></i>Online, replies right away</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="wid__feed" data-feed="chat" aria-live="polite"></div>
+                <div class="wid__input"><span>Type a message...</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <span class="wid__launch" aria-hidden="true"><svg class="wid__ic-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/></svg><svg class="wid__ic-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+          </div>
+          <p class="got" data-got="chat"><small>What the office gets</small>New patient: Dana, Thursday 2:30, 555-0142</p>
+        </div>
+
+        <!-- 2. The phone rings after hours, and the AI receptionist picks up. -->
+        <div class="scene scene--call" data-scene="call" aria-label="Sample phone call answered by an AI receptionist">
+          <div class="phone phone--call" data-glass="panel">
+            <div class="call" data-call>
+              <div class="call__ring">
+                <p class="call__state" data-call-state>Incoming call</p>
+                <div class="call__who"><span class="call__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6z"/></svg></span><b>(555) 016-3390</b><small>Mobile, 7:48 pm</small></div>
+                <div class="call__btns"><span class="call__no"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M3.5 14.2c4.6-4 12.4-4 17 0l-1.9 2.4-3.4-1.2-.4-2.6c-2-.6-3.6-.6-5.6 0l-.4 2.6-3.4 1.2z"/></svg></span><span class="call__yes"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M3.5 14.2c4.6-4 12.4-4 17 0l-1.9 2.4-3.4-1.2-.4-2.6c-2-.6-3.6-.6-5.6 0l-.4 2.6-3.4 1.2z"/></svg></span></div>
+              </div>
+              <div class="call__live">
+                <div class="call__top"><span class="call__badge"><i></i>AI receptionist</span><span class="call__time" data-call-time>0:00</span></div>
+                <p class="call__biz">Riverside Plumbing <small>(sample)</small></p>
+                <div class="wave" data-wave aria-hidden="true"></div>
+                <div class="caps" data-feed="call" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. A missed call on the owner's phone, and the text that goes out on its own. Solid phone, not glass. -->
+        <div class="scene scene--text" data-scene="text" aria-label="Sample phone lock screen with a missed call and an automatic text">
+          <div class="iphone">
+            <span class="iphone__btn iphone__btn--a"></span><span class="iphone__btn iphone__btn--b"></span><span class="iphone__btn iphone__btn--c"></span>
+            <div class="iphone__screen">
+              <span class="iphone__island"></span>
+              <div class="iphone__status"><b>Mike's phone</b><span><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg class="iphone__bat" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2"/><path d="M24 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" opacity=".45"/></svg></span></div>
+              <div class="lock">
+                <svg class="lock__pad" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="7" width="10" height="7.5" rx="2"/></svg>
+                <p class="lock__date">Friday, December 18</p>
+                <p class="lock__time">2:14</p>
+              </div>
+              <div class="notes" data-feed="text" aria-live="polite"></div>
+              <div class="iphone__foot"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l-1 6h-4zM10 9h4v12a2 2 0 0 1-4 0z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4" fill="#2a2d33"/></svg></span></div>
+              <span class="iphone__home"></span>
+            </div>
+          </div>
+        </div>
+
+      </div></div>
+      <button type="button" class="replay" data-glass="button" data-glass-size="sm" data-glass-style="quiet" data-reveal data-demo-replay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77M2.75 2.75v2.5h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Play again</span></button>
+    </figure>
+  </article>
+
+  <article id="grow" class="group">
+    <div class="group__head" data-reveal>
+      <span class="group__n">04</span>
+      <h3>Grow</h3>
+      <p>Once the basics work, we bring more people to them.</p>
+      <div class="prop" data-prop="grow" aria-hidden="true"><img src="assets/img/prop-grow.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <ul class="svc" data-reveal>
+      <li><h4>Ads on Google, Facebook and Instagram</h4><p>Ads aimed at people near you who are ready to call.</p></li>
+      <li><h4>Social media</h4><p>Regular posts that show your work, so you stay on people's minds.</p></li>
+    </ul>
+    <figure class="demo demo--ad" aria-label="Example of a local ad in a social feed">
+      <figcaption class="tag" data-reveal>Example: a local ad</figcaption>
+      <div class="tilt"><div class="phone" data-glass="panel" data-reveal>
+        <div class="phone__top"><span class="phone__title">Feed</span><span class="phone__sub">In your town</span></div>
+        <div class="feed" aria-hidden="true">
+          <div class="feed__post"><i></i><div><b></b><span></span><span></span></div></div>
+          <div class="ad">
+            <p class="ad__meta">Sponsored · Near you</p>
+            <div class="ad__img"><p>Free estimate<br>this week</p><span>Local, licensed, same-day visits</span></div>
+            <p class="ad__name">Your business</p>
+            <p class="ad__text">Call and talk to a real person, not a menu.</p>
+            <div class="ad__foot"><span>Open until 6 pm</span><span class="ad__btn">Call now</span></div>
+          </div>
+          <div class="feed__post"><i></i><div><b></b><span></span><span></span></div></div>
+        </div>
+        <p class="phone__note">Shown to people nearby, with one clear thing to do: call you.</p>
+      </div></div>
+    </figure>
+  </article>
+</section>
+
+</div>
+
+<!-- A window back to the world, over the night side. -->
+<section class="window" id="night" aria-label="Done for you">
+  <div class="window__pin">
+    <p class="window__line" data-split="scrub">You run your business.<br>We run the rest.</p>
+    <p class="window__sub">Nights, weekends and the days you're too busy to look.</p>
+  </div>
+</section>
+
+<div class="ground">
+<div class="ground__sky" aria-hidden="true"><div></div></div>
+
+<!-- 4. How it works. -->
+<section class="section how" id="how">
+  <header class="section__head">
+    <p class="kicker" data-reveal>How it works</p>
+    <h2 data-split>Four steps, and the first one is free</h2>
+  </header>
+  <div class="path" data-path>
+    <svg class="path__svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="path__base" d="M0 96C200 28 420 14 600 14s400 14 600 82" pathLength="1"/>
+      <path class="path__draw" d="M0 96C200 28 420 14 600 14s400 14 600 82" pathLength="1"/>
+    </svg>
+    <span class="path__rider" aria-hidden="true"></span>
+    <!-- The four numbered stops sit on the curve itself; main.js puts each one above its column. -->
+    <div class="path__nodes" aria-hidden="true"><span class="path__node">1</span><span class="path__node">2</span><span class="path__node">3</span><span class="path__node">4</span></div>
+    <ol class="steps">
+      <li><span class="steps__n">1</span><h3>We look at your business <span class="free">Free</span></h3><p>How you show up on Google, your site, your reviews, and what happens when someone calls.</p></li>
+      <li><span class="steps__n">2</span><h3>We show you what we'd fix</h3><p>A short list in plain words: what's costing you customers, what we'd do first, and what it costs.</p></li>
+      <li><span class="steps__n">3</span><h3>We build it with you</h3><p>Whatever your business needs, we build it together: a site, a chatbot, a phone line. You see every step, and nothing goes live until you say so.</p></li>
+      <li><span class="steps__n">4</span><h3>We run it every month</h3><p>Done for you. No software to learn and no dashboard to check. You run your business.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Why us. -->
+<section class="section why" id="why">
+  <div class="why__lead">
+    <p class="kicker" data-reveal>Why us</p>
+    <h2 data-split>Small on purpose</h2>
+    <p class="lede" data-reveal>Earthworks is a small, hands-on agency. You deal with the person doing the work.</p>
+    <p class="honest" data-reveal>We're new, so there's no wall of logos here. What you get is a free look at your own business, and the work in front of you before you pay.</p>
+    <p class="owner" data-owner-line hidden></p>
+  </div>
+  <ul class="why__list">
+    <li data-glass="panel" data-reveal><svg class="why__glyph" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M7 9.5h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 6v-6H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3z"/><path class="k" pathLength="1" d="M12 19h0.01M20 19h0.01M28 19h0.01"/></svg><h3>One person who answers</h3><p>You get a name and a real reply, not a ticket number.</p></li>
+    <li data-glass="panel" data-reveal><svg class="why__glyph" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M33.5 20a13.5 13.5 0 1 1-4.2-9.8"/><path pathLength="1" d="M30 4.5v6.2h-6.2"/><path class="k" pathLength="1" d="M20 12.5V20l5 3"/></svg><h3>Month to month</h3><p>No long contract. Stay because it's working.</p></li>
+    <li data-glass="panel" data-reveal><svg class="why__glyph" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M5 10h30M5 20h30"/><path class="k" pathLength="1" d="M5 30h17"/></svg><h3>Plain English</h3><p>We tell you what we did and what changed. No jargon.</p></li>
+    <li data-glass="panel" data-reveal><svg class="why__glyph" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 4.5a15.5 15.5 0 1 0 15.5 15.5"/><path class="k" pathLength="1" d="M12.5 20.5l5.5 5.5L34 9"/></svg><h3>Done for you</h3><p>We set it up, watch it and fix it. Nothing new for you to learn.</p></li>
+  </ul>
+</section>
+
+</div>
+
+<!-- 6. The close, back over the planet at sunrise. -->
+<section class="final" id="contact">
+  <picture class="still still--dawn">
+    <source media="(max-aspect-ratio: 9/10)" srcset="assets/img/dawn-m.webp" width="900" height="1800">
+    <img src="assets/img/dawn-d.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async">
+  </picture>
+  <div class="final__copy">
+    <h2 data-split="scrub">Tomorrow morning, someone nearby will search for what you do</h2>
+    <p>Let's make sure they find you. The first look at your business is free.</p>
+    <div class="actions">
+      <a class="btn" data-glass="button" data-glass-style="primary" data-glass-size="lg" data-magnet data-mail href="#contact"><span>Get a free check of your business</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="promise">Free. No card, no contract.<br>You hear back from a person.</p>
+    </div>
+  </div>
+  <!-- The signature: the 3D mark and the name, very large, lit from above by the sunrise. -->
+  <a class="sign" href="#top" aria-label="Earthworks, back to top">
+    <span class="sign__mark"><img src="assets/img/mark.svg" width="256" height="256" alt="" loading="lazy" decoding="async"><canvas></canvas></span>
+    <span class="sign__word" aria-hidden="true">Earthworks</span>
+  </a>
+  <footer class="foot">
+    <a class="foot__mail" data-mail data-mail-text href="#contact"></a>
+    <p class="foot__legal">© 2026 Earthworks</p>
+  </footer>
+</section>
+
+</main>
+</body>
+</html>

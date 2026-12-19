@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Earthworks">
+  <title>Earthworks</title>
+  <rect width="32" height="32" rx="7" fill="#03050a"/>
+  <g id="mark" transform="translate(0.78 1.88) scale(0.11893)">
+    <path id="orbit" fill="none" stroke="#edf1f8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M209.4 67.76A110 50 -24 1 1 121.85 76.54"/>
+    <circle id="dot" fill="#7df0b0" cx="173.84" cy="64.46" r="24"/>
+  </g>
+</svg>
